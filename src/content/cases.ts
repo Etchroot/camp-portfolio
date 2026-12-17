@@ -4,11 +4,15 @@ import imagineBlocked from "@/assets/img/imagine-review-blocked.jpg";
 import imagineRevision from "@/assets/img/imagine-revision-approve.jpg";
 import imagineThumb from "@/assets/img/imagine-thumbnail.jpg";
 import nugaThumb from "@/assets/img/nuga-thumbnail.png";
+import snowCustomize from "@/assets/img/snow-customize.jpg";
 import snowThumb from "@/assets/img/snow-og-newyear.jpg";
+import snowPick from "@/assets/img/snow-pick-ornament.jpg";
+import snowRead from "@/assets/img/snow-read-message.jpg";
 import type { Delta } from "./profile";
 
 // 사실 출처
 // 이매진아레나, 스노우볼 꾸미기: 작업 폴더 docs/03_project-facts.md
+// 스노우볼 꾸미기 과정: Team-Project-2 저장소 docs/위임로그/차명근.md
 // 누가할래: project1 저장소 README.md, docs/ai-usage.md
 // 확인하지 못한 값은 [확인 필요: 무엇]으로 둔다.
 
@@ -173,9 +177,103 @@ export const cases: CaseStudy[] = [
     thumb: snowThumb,
     thumbAlt: "스노우볼 꾸미기 새해 스노우볼 미리보기 그림",
     highlight: { label: "느린 통신 조건 첫 로딩", before: "22.4초", after: "7.8초" },
+    problem: {
+      paragraphs: [
+        [
+          "캠프 동기 15명에게 물었더니 8명이 받은 축하 메시지를 다시 찾아본 적이 없다고 답했습니다.",
+          "그중 7명은 다시 볼 계기가 없다고 했습니다.",
+        ],
+        [
+          "그래서 메시지가 장식으로 남는 3D 스노우볼을 만들었습니다.",
+          "내 스노우볼 링크를 보내면 친구들이 메시지를 담은 장식을 하나씩 달아 줍니다.",
+        ],
+        [
+          "만들고 보니 3D 모델 파일이 무거웠습니다.",
+          "느린 통신과 느린 기기 조건으로 재 보니 3D 모델까지 다 받는 데 22.4초가 걸렸습니다.",
+        ],
+      ],
+    },
+    role: {
+      paragraphs: [
+        [
+          "개발 1명과 디자인 2명으로 이루어진 3인 팀에서 개발 담당이자 팀장을 맡았습니다.",
+          "서버와 DB(데이터를 저장하는 곳), 로그인, 공유 기능을 만들었습니다.",
+          "3D 모델을 가볍게 하는 일과 배포도 맡았습니다.",
+          "화면 디자인은 모두 팀 디자이너 두 분이 했습니다.",
+        ],
+      ],
+      decisions: [
+        {
+          situation: "친구가 남긴 메시지가 다른 사람에게 보이면 안 됩니다.",
+          choice: "DB를 바깥에서 직접 읽지 못하게 막고 주인 확인을 거친 요청에만 메시지를 내주게 했습니다.",
+          result: "메시지는 스노우볼 주인만 읽을 수 있습니다.",
+        },
+        {
+          situation: "한 사람이 스노우볼을 여러 개 만들면 데이터가 겹칠 수 있습니다.",
+          choice: "DB에 중복 금지 규칙을 걸고 동시에 만들 때 나는 중복 오류도 처리했습니다.",
+          result: "한 ID로 스노우볼을 20개까지 겹치지 않게 만들 수 있습니다.",
+        },
+        {
+          situation: "첫 화면에서 쓰지 않는 3D 모델까지 함께 내려받고 있었습니다.",
+          choice: "배포할 때 모델을 자동으로 압축하고 지금 주제에 맞는 모델만 먼저 받게 했습니다.",
+          result: "느린 통신 조건의 첫 로딩이 22.4초에서 7.8초로 줄었습니다.",
+        },
+      ],
+    },
+    process: {
+      ai: [
+        "AI 코딩 도구(Claude Code)가 DB 설계 파일과 앱 뼈대, 3D 모델 압축 스크립트를 썼습니다.",
+        "자동 브라우저로 느린 통신과 느린 기기 조건을 흉내 내 첫 로딩을 쟀습니다.",
+      ],
+      me: [
+        "AI가 처음 설계한 방식은 주인이 무작위 32자 링크를 보관해야 해서 불편했습니다.",
+        "직접 정한 ID와 비밀번호로 여는 방식으로 다시 설계하게 했습니다.",
+        "함께 쓰는 기준 코드에 바로 올리는 일과 기록 없이 올리는 일을 자동 검사로 막았습니다.",
+        "팀원 작업은 임시로 먼저 합쳐 확인했고 그 과정에서 오류를 합치기 전에 찾았습니다.",
+      ],
+    },
+    result: {
+      deltas: [
+        { label: "느린 통신 조건 첫 로딩", before: "22.4초", after: "7.8초" },
+        { label: "크리스마스 3D 모델 용량", before: "4,058KB", after: "888KB" },
+        { label: "친구 장식을 받은 스노우볼", after: "65%" },
+        { label: "프로젝트 기간", after: "7일" },
+      ],
+      paragraphs: [
+        [
+          "첫 로딩은 3D 모델까지 다 받는 시간입니다.",
+          "22.4초는 배포 주소에서 쟀고 7.8초는 고친 뒤 제 컴퓨터에서 빌드해 쟀습니다.",
+        ],
+        [
+          "2026년 11월 29일 토스 앱 안의 미니앱으로 출시했습니다.",
+          "발표 시점에 만들어진 스노우볼 63개 가운데 65%가 친구 장식을 받았습니다.",
+        ],
+        [
+          "한계도 있습니다.",
+          "발표 시점에 배포 주소에서 다시 재니 첫 로딩이 11.6초로 늘어 있었고 원인을 나누어 찾지 못했습니다.",
+          "실제 휴대폰에서 화면이 얼마나 부드럽게 움직이는지는 재지 못했습니다.",
+        ],
+      ],
+      figures: [
+        { src: snowCustomize, alt: "스노우볼을 꾸미는 화면", caption: "주인이 스노우볼을 꾸미는 화면입니다." },
+        { src: snowPick, alt: "장식을 고르는 화면", caption: "친구가 달아 줄 장식을 고르는 화면입니다." },
+        { src: snowRead, alt: "장식에 담긴 메시지를 읽는 화면", caption: "주인이 장식을 눌러 메시지를 읽는 화면입니다." },
+      ],
+    },
+    learned: {
+      paragraphs: [
+        ["느린 휴대폰에서는 모델 용량과 받는 순서가 첫 로딩을 좌우했습니다."],
+        ["누가 무엇을 읽을 수 있는지는 화면이 아니라 DB에서 지켜야 확실했습니다."],
+        [
+          "다음에는 출시 뒤에도 같은 조건으로 계속 재겠습니다.",
+          "다시 느려졌을 때 원인을 바로 찾기 위해서입니다.",
+        ],
+      ],
+    },
     links: [
       { label: "체험하기", href: "https://snowglobe-rolling-paper.vercel.app" },
       { label: "GitHub", href: "https://github.com/campteam3/Team-Project-2" },
+      { label: "시연 영상 (1분 30초)", href: "https://github.com/campteam3/Team-Project-2/blob/main/docs/%EC%8B%9C%EC%97%B0%EC%98%81%EC%83%81/%EC%8A%A4%EB%85%B8%EC%9A%B0%EB%B3%BC_%EB%A1%A4%EB%A7%81%ED%8E%98%EC%9D%B4%ED%8D%BC_%EC%8B%9C%EC%97%B0%EC%98%81%EC%83%81_1%EB%B6%8430%EC%B4%88.mp4" },
     ],
   },
   {

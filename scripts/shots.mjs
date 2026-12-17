@@ -11,6 +11,7 @@ mkdirSync(out, { recursive: true });
 const pages = [
   ["home", "/"],
   ["case", "/projects/imaginarena"],
+  ["case2", "/projects/snowglobe"],
   ["404", "/no-such-page"],
 ];
 
