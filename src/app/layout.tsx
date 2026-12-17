@@ -5,11 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "차명근 포트폴리오 | 웹 프론트엔드 개발자",
+    default: "차명근 포트폴리오 | 기획부터 출시까지 만드는 개발자",
     template: "%s | 차명근 포트폴리오",
   },
   description:
-    "사람이 고쳐 쓰는 AI 화면을 만듭니다. 웹 프론트엔드 개발자 차명근의 포트폴리오입니다.",
+    "기획부터 출시까지 끝까지 만듭니다. 화면과 서버를 함께 만드는 개발자 차명근의 포트폴리오입니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

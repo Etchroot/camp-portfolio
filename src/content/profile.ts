@@ -3,13 +3,13 @@
 
 export const profile = {
   name: "차명근",
-  role: "웹 프론트엔드 개발자",
+  role: "화면과 서버를 함께 만드는 개발자",
   headline: {
-    before: "사람이 ",
-    accent: "고쳐 쓰는",
-    after: " AI 화면을 만듭니다.",
+    before: "기획부터 출시까지 ",
+    accent: "끝까지",
+    after: " 만듭니다.",
   },
-  sub: ["웹 프론트엔드 개발자 차명근입니다.", "직접 만든 서비스를 출시하고 운영합니다."],
+  sub: ["화면과 서버를 함께 만드는 개발자 차명근입니다.", "AI와 일하고 결과는 직접 검증합니다."],
   words: ["출시하는", "재는", "검증하는"],
   github: "https://github.com/Etchroot",
 };
