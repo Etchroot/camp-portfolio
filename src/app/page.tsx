@@ -6,8 +6,6 @@ import { history, profile, strengths, workingStyle } from "@/content/profile";
 import styles from "./page.module.css";
 
 export default function Home() {
-  const emailReady = profile.email.includes("@");
-
   return (
     <div className="page">
       <section className={styles.hero} aria-labelledby="hero-title">
@@ -87,10 +85,6 @@ export default function Home() {
           연락
         </h2>
         <dl className={styles.contact}>
-          <div className={styles.contactRow}>
-            <dt>이메일</dt>
-            <dd>{emailReady ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : profile.email}</dd>
-          </div>
           <div className={styles.contactRow}>
             <dt>GitHub</dt>
             <dd>

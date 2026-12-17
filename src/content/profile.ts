@@ -11,7 +11,6 @@ export const profile = {
   },
   sub: ["웹 프론트엔드 개발자 차명근입니다.", "직접 만든 서비스를 출시하고 운영합니다."],
   words: ["출시하는", "재는", "검증하는"],
-  email: "[확인 필요: 이메일]",
   github: "https://github.com/Etchroot",
 };
 
