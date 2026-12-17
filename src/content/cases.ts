@@ -3,6 +3,9 @@ import imagineBattle from "@/assets/img/imagine-battle.png";
 import imagineBlocked from "@/assets/img/imagine-review-blocked.jpg";
 import imagineRevision from "@/assets/img/imagine-revision-approve.jpg";
 import imagineThumb from "@/assets/img/imagine-thumbnail.jpg";
+import nugaHomeAfter from "@/assets/img/nuga-home-after.png";
+import nugaHomeBefore from "@/assets/img/nuga-home-before.png";
+import nugaPrepare from "@/assets/img/nuga-prepare.png";
 import nugaThumb from "@/assets/img/nuga-thumbnail.png";
 import snowCustomize from "@/assets/img/snow-customize.jpg";
 import snowThumb from "@/assets/img/snow-og-newyear.jpg";
@@ -13,7 +16,7 @@ import type { Delta } from "./profile";
 // 사실 출처
 // 이매진아레나, 스노우볼 꾸미기: 작업 폴더 docs/03_project-facts.md
 // 스노우볼 꾸미기 과정: Team-Project-2 저장소 docs/위임로그/차명근.md
-// 누가할래: project1 저장소 README.md, docs/ai-usage.md
+// 누가할래: project1 저장소 README.md, docs/ai-usage.md, docs/점검보고서.md, 2.0 구현 계획서
 // 확인하지 못한 값은 [확인 필요: 무엇]으로 둔다.
 
 export type CaseLink = { label: string; href: string };
@@ -285,9 +288,94 @@ export const cases: CaseStudy[] = [
     thumb: nugaThumb,
     thumbAlt: "누가할래 대표 그림",
     highlight: { label: "미니게임", after: "총 100개" },
+    problem: {
+      paragraphs: [
+        [
+          "여럿이 모여 누가 할지 정할 때면 늘 가위바위보나 사다리 타기를 하게 됩니다.",
+          "다른 게임을 하려면 도구를 챙기거나 규칙을 설명하느라 시간이 듭니다.",
+        ],
+        [
+          "그래서 폰 하나로 바로 시작하는 미니게임 모음을 만들었습니다.",
+          "로그인도 이름 입력도 없이 인원수를 정하고 각자 동물 하나를 고르면 시작합니다.",
+          "한 판은 1~2분이면 끝납니다.",
+        ],
+      ],
+    },
+    role: {
+      paragraphs: [
+        [
+          "기획부터 화면과 게임 규칙, 출시까지 혼자 맡았습니다.",
+          "코드는 AI 코딩 도구(Claude Code)가 썼습니다.",
+          "저는 무엇을 만들지 정하고 결과를 직접 해 보며 고칠 곳을 정했습니다.",
+        ],
+      ],
+      decisions: [
+        {
+          situation: "처음 기획은 간단한 내기였는데 토스 미니앱에는 돈이 걸린 내용을 낼 수 없었습니다.",
+          choice: "벌칙과 당번을 정하는 서비스로 바꾸고 돈과 관련된 표현을 자동 검사로 막았습니다.",
+          result: "규정에 맞는 내용으로 토스 미니앱에 출시했습니다.",
+        },
+        {
+          situation: "첫 버전을 두고 AI가 찍어낸 것 같다는 의견이 있었습니다.",
+          choice: "그러데이션과 스티커 장식을 걷어 내고 흰 바탕의 단정한 목록으로 바꿨습니다.",
+          result: "동물을 고르는 단계도 확인 절차를 없애 한 번 누르면 끝나게 했습니다.",
+        },
+        {
+          situation: "게임 100개를 모두 끝까지 해 보게 했더니 약 30개에서 뒷사람이 앞사람 화면을 보고 답을 베낄 수 있었습니다.",
+          choice: "베낄 수 있는 게임은 사람마다 새 문제를 내고 문제 수와 난이도는 같게 맞췄습니다.",
+          result: "먼저 하든 나중에 하든 같은 조건으로 겨룹니다.",
+        },
+      ],
+    },
+    process: {
+      ai: [
+        "코드를 쓰는 AI와 검토하는 AI가 나뉘어 일했습니다.",
+        "게임마다 테스트를 먼저 쓰고 그 테스트를 통과하도록 구현했습니다.",
+        "작은 폰 크기 화면에서 게임 100개를 3명으로 한 판씩 끝까지 플레이해 점검했습니다.",
+      ],
+      me: [
+        "서비스의 방향과 이름을 정했습니다.",
+        "이름 입력을 없애고 각자 동물을 고르는 방식으로 정했습니다.",
+        "결과를 뜸 들이지 않고 바로 보여 주게 했습니다.",
+        "게임을 100개로 늘리되 조작 방식이나 승부 방식이 서로 달라야 한다는 기준을 세웠습니다.",
+      ],
+    },
+    result: {
+      deltas: [
+        { label: "미니게임", before: "30개", after: "100개" },
+        { label: "기획에서 첫 출시까지", after: "이틀" },
+      ],
+      paragraphs: [
+        [
+          "답을 베낄 수 있던 문제는 실제로 재서 확인했습니다.",
+          "같은 미로 문제에서 첫 사람은 12.09초가 걸렸고 앞사람을 본 뒷사람은 1.30초 만에 풀었습니다.",
+          "지금은 사람마다 다른 문제를 받습니다.",
+        ],
+        [
+          "한계도 있습니다.",
+          "점검은 자동 입력으로 했기 때문에 실제 손가락의 조작감과 여러 손가락을 동시에 대는 경우는 확인하지 못했습니다.",
+        ],
+      ],
+      figures: [
+        { src: nugaHomeBefore, alt: "누가할래 처음 버전의 홈 화면", caption: "처음 버전의 홈 화면입니다. 게임은 30개였습니다." },
+        { src: nugaHomeAfter, alt: "누가할래 지금 홈 화면", caption: "지금 홈 화면입니다. 장식을 걷어 내고 게임 100개를 목록으로 보여 줍니다." },
+        { src: nugaPrepare, alt: "누가할래 준비 화면", caption: "준비 화면입니다. 인원수를 정하고 각자 동물을 하나씩 고르면 시작합니다." },
+      ],
+    },
+    learned: {
+      paragraphs: [
+        [
+          "테스트가 모두 통과해도 화면에서 직접 해 봐야 보이는 문제가 있었습니다.",
+          "배포하니 빈 화면이 나오거나 어두운 화면 설정에서 글씨가 안 보이는 문제가 그랬습니다.",
+        ],
+        ["AI의 보고는 주장으로 받고 실행 결과와 화면을 보고 판정했습니다."],
+        ["다음에는 화면 확인을 처음부터 자동 검사에 넣겠습니다."],
+      ],
+    },
     links: [
       { label: "웹 데모", href: "https://etchroot.github.io/nugahallae/" },
       { label: "GitHub", href: "https://github.com/Etchroot/nugahallae" },
+      { label: "시연 영상", href: "https://github.com/Etchroot/nugahallae/blob/main/docs/demo/nugahallae-demo.mp4" },
     ],
   },
 ];

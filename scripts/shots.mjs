@@ -12,6 +12,7 @@ const pages = [
   ["home", "/"],
   ["case", "/projects/imaginarena"],
   ["case2", "/projects/snowglobe"],
+  ["case3", "/projects/nugahallae"],
   ["404", "/no-such-page"],
 ];
 
