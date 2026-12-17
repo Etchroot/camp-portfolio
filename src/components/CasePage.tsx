@@ -1,0 +1,111 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { type CaseSection, getCase } from "@/content/cases";
+import { DeltaView } from "./DeltaView";
+import { Lines } from "./Lines";
+import styles from "./CasePage.module.css";
+
+// 모든 프로젝트가 같은 여섯 칸을 쓴다: 문제, 내 역할과 판단, 과정, 결과, 배운 점, 링크.
+function Section({ index, title, children }: { index: number; title: string; children: ReactNode }) {
+  return (
+    <section className={styles.section} aria-labelledby={`case-${index}`}>
+      <h2 id={`case-${index}`} className={styles.sectionTitle}>
+        <span className={styles.index}>{index}</span>
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Paragraphs({ section }: { section?: CaseSection }) {
+  if (!section) return <p className={styles.pending}>작성 중입니다.</p>;
+  return (
+    <div className={styles.paragraphs}>
+      {section.paragraphs.map((sentences) => (
+        <Lines key={sentences[0]} sentences={sentences} />
+      ))}
+    </div>
+  );
+}
+
+export function CasePage({ slug }: { slug: string }) {
+  const item = getCase(slug);
+
+  return (
+    <article className="page">
+      <header className={styles.header}>
+        <Link href="/#projects" className={styles.back}>
+          프로젝트 목록으로
+        </Link>
+        <p className={styles.meta}>
+          {item.team} | {item.period}
+        </p>
+        <h1 className={styles.title}>{item.title}</h1>
+        <p className={styles.summary}>{item.summary}</p>
+      </header>
+
+      <Image
+        src={item.thumb}
+        alt={item.thumbAlt}
+        className={styles.cover}
+        sizes="(max-width: 1144px) 100vw, 1080px"
+        placeholder="blur"
+        priority
+      />
+
+      <div className={styles.body}>
+        <Section index={1} title="문제">
+          <Paragraphs section={item.problem} />
+        </Section>
+
+        <Section index={2} title="내 역할과 판단">
+          <Paragraphs section={item.role} />
+        </Section>
+
+        <Section index={3} title="과정">
+          {item.process ? (
+            <div className={styles.process}>
+              <div>
+                <h3 className={styles.processTitle}>AI가 한 것</h3>
+                <Lines sentences={item.process.ai} />
+              </div>
+              <div>
+                <h3 className={styles.processTitle}>내가 결정한 것</h3>
+                <Lines sentences={item.process.me} />
+              </div>
+            </div>
+          ) : (
+            <p className={styles.pending}>작성 중입니다.</p>
+          )}
+        </Section>
+
+        <Section index={4} title="결과">
+          {item.result ? (
+            <div className={styles.deltas}>
+              {item.result.deltas.map((delta) => (
+                <DeltaView key={delta.label} delta={delta} />
+              ))}
+            </div>
+          ) : null}
+          <Paragraphs section={item.result} />
+        </Section>
+
+        <Section index={5} title="배운 점">
+          <Paragraphs section={item.learned} />
+        </Section>
+
+        <Section index={6} title="링크">
+          <ul className={styles.links}>
+            {item.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+    </article>
+  );
+}
