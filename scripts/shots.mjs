@@ -17,9 +17,11 @@ const pages = [
 ];
 
 const browser = await chromium.launch();
-for (const width of [1440, 390]) {
+// 폭을 바꾸려면 WIDTHS=1920,1440,1024,768,390 처럼 환경 변수로 준다.
+const widths = (process.env.WIDTHS ?? "1440,390").split(",").map(Number);
+for (const width of widths) {
   const page = await browser.newPage({
-    viewport: { width, height: width === 390 ? 844 : 900 },
+    viewport: { width, height: width <= 480 ? 844 : 900 },
     deviceScaleFactor: 1,
     reducedMotion: "reduce",
   });

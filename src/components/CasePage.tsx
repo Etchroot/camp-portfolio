@@ -14,7 +14,7 @@ function Section({ index, title, children }: { index: number; title: string; chi
         <span className={styles.index}>{index}</span>
         {title}
       </h2>
-      {children}
+      <div className={styles.sectionBody}>{children}</div>
     </section>
   );
 }
@@ -50,7 +50,7 @@ export function CasePage({ slug }: { slug: string }) {
         src={item.thumb}
         alt={item.thumbAlt}
         className={styles.cover}
-        sizes="(max-width: 1144px) 100vw, 1080px"
+        sizes="(max-width: 1264px) 100vw, 1200px"
         placeholder="blur"
         priority
       />
@@ -122,7 +122,7 @@ export function CasePage({ slug }: { slug: string }) {
                       src={figure.src}
                       alt={figure.alt}
                       className={styles.figureImage}
-                      sizes="(max-width: 720px) 280px, 216px"
+                      sizes="(max-width: 720px) 280px, (max-width: 1264px) 30vw, 300px"
                       placeholder="blur"
                     />
                     <figcaption className={styles.caption}>{figure.caption}</figcaption>

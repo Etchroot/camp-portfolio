@@ -1,6 +1,5 @@
 .header {
   padding: var(--space-7) 0 var(--space-6);
-  max-width: var(--prose-width);
 }
 
 .back {
@@ -36,12 +35,23 @@
   border-radius: var(--radius-md);
 }
 
-.body {
-  max-width: var(--prose-width);
+/* 넓은 화면에서는 왼쪽에 칸 이름을 두고 오른쪽 전체를 본문으로 쓴다. */
+.section {
+  display: grid;
+  grid-template-columns: var(--side-width) minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+  margin-top: var(--space-7);
+  border-top: 1px solid var(--color-line);
 }
 
-.section {
-  padding-top: var(--space-7);
+.section:first-child {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.sectionBody {
+  min-width: 0;
 }
 
 .sectionTitle {
@@ -50,7 +60,9 @@
   gap: var(--space-3);
   font-size: var(--text-xl);
   line-height: 1.4;
-  margin-bottom: var(--space-4);
+  align-self: start;
+  position: sticky;
+  top: calc(var(--space-8) + var(--space-5));
 }
 
 .index {
@@ -64,6 +76,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  max-width: var(--prose-width);
 }
 
 .pending {
@@ -84,7 +97,7 @@
 
 .deltas {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-4);
   padding: var(--card-pad);
   margin-bottom: var(--space-5);
@@ -105,17 +118,11 @@
   font-weight: 600;
 }
 
-@media (max-width: 720px) {
-  .process,
-  .deltas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 .decisions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
   margin-top: var(--space-5);
 }
 
@@ -134,9 +141,6 @@
 }
 
 .decisionRow {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: var(--space-3);
   padding: var(--space-2) 0;
 }
 
@@ -186,7 +190,45 @@
   color: var(--color-ink-soft);
 }
 
+@media (max-width: 1100px) {
+  .deltas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decisions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .decisionRow {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 960px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .sectionTitle {
+    position: static;
+  }
+}
+
 @media (max-width: 720px) {
+  .section {
+    padding-top: var(--space-6);
+    margin-top: var(--space-6);
+  }
+
+  .process,
+  .deltas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .decisionRow {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
