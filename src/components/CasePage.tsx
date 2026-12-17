@@ -62,6 +62,29 @@ export function CasePage({ slug }: { slug: string }) {
 
         <Section index={2} title="내 역할과 판단">
           <Paragraphs section={item.role} />
+          {item.role ? (
+            <ol className={styles.decisions}>
+              {item.role.decisions.map((decision, index) => (
+                <li key={decision.choice} className={styles.decision}>
+                  <p className={styles.decisionIndex}>판단 {index + 1}</p>
+                  <dl className={styles.decisionRows}>
+                    <div className={styles.decisionRow}>
+                      <dt>상황</dt>
+                      <dd>{decision.situation}</dd>
+                    </div>
+                    <div className={`${styles.decisionRow} ${styles.choice}`}>
+                      <dt>내 결정</dt>
+                      <dd>{decision.choice}</dd>
+                    </div>
+                    <div className={styles.decisionRow}>
+                      <dt>결과</dt>
+                      <dd>{decision.result}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+          ) : null}
         </Section>
 
         <Section index={3} title="과정">
@@ -90,6 +113,24 @@ export function CasePage({ slug }: { slug: string }) {
             </div>
           ) : null}
           <Paragraphs section={item.result} />
+          {item.result && item.result.figures.length > 0 ? (
+            <ul className={styles.figures}>
+              {item.result.figures.map((figure) => (
+                <li key={figure.alt}>
+                  <figure>
+                    <Image
+                      src={figure.src}
+                      alt={figure.alt}
+                      className={styles.figureImage}
+                      sizes="(max-width: 720px) 280px, 216px"
+                      placeholder="blur"
+                    />
+                    <figcaption className={styles.caption}>{figure.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Section>
 
         <Section index={5} title="배운 점">
@@ -104,6 +145,7 @@ export function CasePage({ slug }: { slug: string }) {
               </li>
             ))}
           </ul>
+          {item.linkNote ? <p className={styles.linkNote}>{item.linkNote}</p> : null}
         </Section>
       </div>
     </article>

@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import imagineBattle from "@/assets/img/imagine-battle.png";
+import imagineBlocked from "@/assets/img/imagine-review-blocked.jpg";
+import imagineRevision from "@/assets/img/imagine-revision-approve.jpg";
 import imagineThumb from "@/assets/img/imagine-thumbnail.jpg";
 import nugaThumb from "@/assets/img/nuga-thumbnail.png";
 import snowThumb from "@/assets/img/snow-og-newyear.jpg";
@@ -14,6 +17,19 @@ export type CaseLink = { label: string; href: string };
 export type CaseSection = {
   // 한 문단은 문장 배열이다. 문장마다 줄을 바꿔 보여 준다.
   paragraphs: string[][];
+};
+
+// 판단 하나는 상황, 내 결정, 결과 세 줄로 쓴다.
+export type Decision = {
+  situation: string;
+  choice: string;
+  result: string;
+};
+
+export type Figure = {
+  src: StaticImageData;
+  alt: string;
+  caption: string;
 };
 
 export type ProcessSection = {
@@ -32,11 +48,12 @@ export type CaseStudy = {
   highlight: Delta;
   // 아래 칸은 케이스를 쓸 때 채운다. 비어 있으면 작성 중으로 보인다.
   problem?: CaseSection;
-  role?: CaseSection;
+  role?: CaseSection & { decisions: Decision[] };
   process?: ProcessSection;
-  result?: CaseSection & { deltas: Delta[] };
+  result?: CaseSection & { deltas: Delta[]; figures: Figure[] };
   learned?: CaseSection;
   links: CaseLink[];
+  linkNote?: string;
 };
 
 export const cases: CaseStudy[] = [
@@ -49,7 +66,103 @@ export const cases: CaseStudy[] = [
     thumb: imagineThumb,
     thumbAlt: "이매진아레나 대표 그림",
     highlight: { label: "대결 1판 대기 시간", before: "86~97초", after: "약 11초" },
+    problem: {
+      paragraphs: [
+        [
+          "이매진아레나는 사용자가 캐릭터의 생김새와 성격을 글로 쓰면 AI가 카드 그림을 그려 주는 게임입니다.",
+          "다른 사용자의 캐릭터와 맞붙으면 AI가 전투 이야기를 써서 보여 줍니다.",
+        ],
+        [
+          "누구나 쓴 글이 그대로 그림이 되면 서비스 기준을 넘는 그림이 섞입니다.",
+          "그렇다고 넓게 막으면 문제없는 캐릭터까지 거절됩니다.",
+        ],
+        [
+          "대결 결과를 보려면 86~97초를 기다려야 했습니다.",
+          "AI가 승패를 계산하고 이야기를 쓰는 데 드는 시간입니다.",
+        ],
+      ],
+    },
+    role: {
+      paragraphs: [
+        [
+          "기획부터 화면과 서버 개발, 출시와 운영까지 혼자 맡았습니다.",
+          "코드는 AI 코딩 도구(Claude Code)가 썼습니다.",
+          "저는 무엇을 만들지 설계하고 결과를 판단하고 검증했습니다.",
+        ],
+      ],
+      decisions: [
+        {
+          situation: "AI 코딩 도구가 수영복과 속옷, 노출 자세를 모두 막자고 제안했습니다.",
+          choice: "중요 부위가 드러나거나 그렇게 보이는 것만 막도록 기준을 좁혔습니다.",
+          result: "문제 그림은 12회 모두 막혔고 정상 그림 53장은 모두 통과했습니다.",
+        },
+        {
+          situation: "기준에 걸린 글을 그냥 거절하면 사용자는 처음부터 다시 써야 합니다.",
+          choice: "AI가 문제 표현만 고친 수정안을 내고 바뀐 곳을 표시해 사용자가 승인하게 했습니다.",
+          result: "막혀도 수정안을 그대로 쓰거나 직접 고쳐서 다시 그릴 수 있습니다.",
+        },
+        {
+          situation: "그림 확인을 더 비싼 AI 모델로 바꾸자는 제안이 있었습니다.",
+          choice: "비용이 약 14배라 거절하고 싼 모델에 확인할 항목을 정해 주는 방식을 택했습니다.",
+          result: "그림을 확인하는 비용을 낮게 유지했습니다.",
+        },
+      ],
+    },
+    process: {
+      ai: [
+        "기능마다 설계 문서와 구현 계획을 쓰고 승인받은 뒤 코드를 썼습니다.",
+        "AI 모델을 바꿀 때마다 같은 사례로 여러 번 돌린 비교 결과를 냈습니다.",
+      ],
+      me: [
+        "그림 기준을 말로 정의하고 기준을 피해 가는 글을 직접 써서 시험했습니다.",
+        "통과했다고 보고된 그림에서 문제 그림을 직접 찾아 바로잡았습니다.",
+        "AI가 8원으로 추정한 그림 한 장 값을 사용량 화면에서 실측해 0.7센트로 바로잡았습니다.",
+        "실제 서비스를 바꾸는 명령은 직접 실행했습니다.",
+      ],
+    },
+    result: {
+      deltas: [
+        { label: "대결 1판 대기 시간", before: "86~97초", after: "약 11초" },
+        { label: "대결 1판 AI 비용", before: "약 46원", after: "약 4.5원" },
+        { label: "출시 뒤 약 2주 동안 실제 플레이", after: "47명" },
+        { label: "같은 기간 대결", after: "1,379판" },
+      ],
+      paragraphs: [
+        ["대기 시간과 비용은 AI 모델을 네 단계에 걸쳐 바꾼 결과입니다."],
+        [
+          "2026년 11월 24일 토스 앱 안의 미니앱으로 출시했습니다.",
+          "출시 전에 게임물관리위원회에서 15세이용가 등급을 받았습니다.",
+        ],
+      ],
+      figures: [
+        {
+          src: imagineBlocked,
+          alt: "이매진아레나에서 캐릭터 글이 기준에 걸려 막힌 화면",
+          caption: "기준에 걸려 막힌 화면입니다. 생김새만 고치거나 전체를 고쳐 다시 그릴 수 있습니다.",
+        },
+        {
+          src: imagineRevision,
+          alt: "이매진아레나에서 AI가 고친 수정안을 확인하는 화면",
+          caption: "AI가 고친 곳을 표시한 수정안입니다. 그대로 그릴지 직접 고칠지 사용자가 고릅니다.",
+        },
+        {
+          src: imagineBattle,
+          alt: "이매진아레나 대결 화면",
+          caption: "AI가 쓴 전투 이야기를 보는 대결 화면입니다.",
+        },
+      ],
+    },
+    learned: {
+      paragraphs: [
+        ["수정안을 승인한 기록을 보고 사용자가 원하는 것은 자기 글을 지키는 것임을 알았습니다."],
+        [
+          "AI의 완료 보고와 추정치는 실제 결과로 다시 확인해야 했습니다.",
+          "다음에는 합격 기준을 숫자로 먼저 적고 시작하겠습니다.",
+        ],
+      ],
+    },
     links: [{ label: "실서비스 (토스 앱 미니앱)", href: "https://imaginarena.com" }],
+    linkNote: "저장소는 비공개입니다.",
   },
   {
     slug: "snowglobe",
