@@ -73,7 +73,7 @@ export const cases: CaseStudy[] = [
     team: "1인 개발",
     thumb: nugaThumb,
     thumbAlt: "누가할래 대표 그림",
-    highlight: { label: "혼자 만든 미니게임", after: "총 100개" },
+    highlight: { label: "미니게임", after: "총 100개" },
     links: [
       { label: "웹 데모", href: "https://etchroot.github.io/nugahallae/" },
       { label: "GitHub", href: "https://github.com/Etchroot/nugahallae" },
