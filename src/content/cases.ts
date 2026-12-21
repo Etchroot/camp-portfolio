@@ -387,7 +387,7 @@ export function getCase(slug: string): CaseStudy {
 }
 
 export const upcoming = {
-  title: "최종 프로젝트",
-  summary: "캠프 4차에서 만듭니다.",
+  title: "명근 AI 챗봇",
+  summary: ["이 포트폴리오의 내용을 근거로 면접관의 질문에 답하는 챗봇입니다.", "캠프 최종 프로젝트로 만듭니다."],
   status: "준비 중",
 };

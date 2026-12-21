@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/content/cases";
 import { DeltaView } from "./DeltaView";
+import { Lines } from "./Lines";
 import styles from "./ProjectCard.module.css";
 
 export function ProjectCard({ item, priority }: { item: CaseStudy; priority?: boolean }) {
@@ -32,13 +33,13 @@ export function ProjectCard({ item, priority }: { item: CaseStudy; priority?: bo
   );
 }
 
-export function UpcomingCard({ title, summary, status }: { title: string; summary: string; status: string }) {
+export function UpcomingCard({ title, summary, status }: { title: string; summary: string[]; status: string }) {
   return (
     <li className={`${styles.card} ${styles.upcoming}`}>
       <div className={styles.body}>
         <p className={styles.meta}>{status}</p>
         <h3 className={styles.title}>{title}</h3>
-        <p className={styles.summary}>{summary}</p>
+        <Lines sentences={summary} className={styles.summary} />
       </div>
     </li>
   );
