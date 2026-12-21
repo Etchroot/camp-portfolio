@@ -56,6 +56,7 @@ npm run dev     # http://localhost:3000
 npm run build
 npm run lint
 node scripts/shots.mjs   # 개발 서버를 켠 채로 1440px와 390px 스크린샷
+node scripts/demo-video.mjs   # 배포된 사이트를 훑는 약 1분짜리 시연 영상 녹화
 ```
 
 ## 폴더 구조
