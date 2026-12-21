@@ -9,9 +9,11 @@
 
 ## 지금 상태
 
-- 첫 화면, 프로젝트 카드 네 칸, 소개, 연락, 없는 주소 화면이 있습니다.
-- 케이스 세 개(이매진아레나, 스노우볼 꾸미기, 누가할래)는 문제, 내 역할과 판단, 과정, 결과, 배운 점, 링크 여섯 칸을 모두 채웠습니다.
-- 네 번째 카드는 최종 프로젝트(명근 AI 챗봇)이고 준비 중입니다.
+- 한 일을 모두 담은 포트폴리오입니다. 프로젝트 열두 개와 이력이 있습니다.
+- 대표 프로젝트 세 개(이매진아레나, 스노우볼 꾸미기, 누가할래)와 그 밖의 프로젝트 다섯 개(잔향, 심해 원정대, 냉톡, 비눗방울은 괜찮잖아, Clean to Continue)는 문제, 내 역할과 판단, 과정, 결과, 배운 점, 링크 여섯 칸 케이스로 썼습니다.
+- 나머지 네 개(AloeTurtle, Music Director, Gidda, Ski Shooter VR)는 짧은 카드입니다.
+- 최종 프로젝트(명근 AI 챗봇) 카드는 준비 중입니다.
+- 회사에 지원할 때는 이 사이트에서 그 일에 맞는 내용을 골라 다시 만듭니다. 넥슨 지원용으로 다시 만든 예를 소개 칸에 적었습니다.
 - main 브랜치에 푸시하면 Vercel이 자동으로 다시 배포합니다.
 
 ## 만든 방법
@@ -34,8 +36,9 @@
 | 역량 매트릭스, brand.md | Claude Code | [prompts/01](prompts/01_1일차_매트릭스_brand.md), [prompts/02](prompts/02_케이스_단어_DESIGN.md) | 한 줄 소개, 단어 세 개, 케이스를 AI 추천(두 개)과 다르게 세 개로 정함, 쓰지 않을 숫자 |
 | DESIGN.md | Claude Code. 색 후보 세 가지를 첫 화면 시안으로 그려 비교 | [prompts/02](prompts/02_케이스_단어_DESIGN.md), 질문으로 요구를 좁히는 스킬(superpowers brainstorming) | 넥슨 지원용 사이트와 다른 디자인으로 새로 잡기, 종이와 빨간 펜 방향과 세 색 |
 | 사이트 뼈대와 첫 화면 | Claude Code, create-next-app, Playwright | [prompts/02](prompts/02_케이스_단어_DESIGN.md) | 저장소 이름, 계획 승인, 연락처에서 이메일 빼기 |
-| 케이스 세 개 | Claude Code | [prompts/03](prompts/03_케이스1_이매진아레나.md), [prompts/04](prompts/04_케이스2_스노우볼.md), [prompts/05](prompts/05_케이스3_누가할래.md) | 케이스마다 구성 승인, 누가할래에서 강조할 숫자(이틀 대신 미니게임 100개)와 라벨 문구 |
+| 대표 케이스 세 개 | Claude Code | [prompts/03](prompts/03_케이스1_이매진아레나.md), [prompts/04](prompts/04_케이스2_스노우볼.md), [prompts/05](prompts/05_케이스3_누가할래.md) | 케이스마다 구성 승인, 누가할래에서 강조할 숫자(이틀 대신 미니게임 100개)와 라벨 문구 |
 | 넓은 화면 배치 | Claude Code, Playwright | [prompts/05](prompts/05_케이스3_누가할래.md) | 넓은 화면에서 본문이 좁게 보인다는 문제를 직접 화면을 보고 찾음 |
+| 전체 프로젝트와 이력으로 넓히기 | Claude Code, 노션 연결 | [prompts/08](prompts/08_범용포트폴리오로_넓히기.md) | 이 사이트를 한 일을 모두 담은 포트폴리오로 삼고 지원용은 여기서 다시 만든다는 방향, 계획 승인 |
 | 한 줄 소개 바꾸기 | Claude Code | [prompts/06](prompts/06_한줄소개_바꾸기.md) | 기획부터 출시까지 책임지는 개발이라는 방향, 후보 세 개 중 선택 |
 | 최종 프로젝트 기획과 기술 선택 | Claude Code | [prompts/07](prompts/07_최종프로젝트_기술선택.md), Claude API 참고 스킬(claude-api) | 만들 것, 읽는 자료 범위, 우선순위, 기술 선택 열 항목, 성공 지표 |
 | GitHub와 Vercel 배포 | Claude Code가 명령으로 실행 | 대화로 지시 | 공개 저장소로 올리기, Vercel이 저장소를 읽도록 권한을 주는 일은 직접 함 |
@@ -60,8 +63,10 @@ node scripts/shots.mjs   # 개발 서버를 켠 채로 1440px와 390px 스크린
 ```
 src/app/                  화면. 첫 화면, projects/케이스 세 개, not-found
 src/components/           공용 부품. CasePage가 케이스 여섯 칸 형식을 정한다
-src/content/profile.ts    소개, 단어, 대표 역량
-src/content/cases.ts      케이스 내용
+src/content/profile.ts    소개, 단어, 대표 역량, 이력, 지원용으로 다시 만든 예
+src/content/cases.ts      대표 케이스 세 개
+src/content/more-cases.ts 그 밖의 케이스 다섯 개
+src/content/projects.ts   그 밖의 프로젝트 카드 아홉 개
 src/assets/img/           이미지
 docs/                     역량 매트릭스, 위임 로그, 화면 수정 기록, 최종 프로젝트 기획
 prompts/                  사이트를 만들며 쓴 주요 프롬프트

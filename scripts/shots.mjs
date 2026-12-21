@@ -13,6 +13,11 @@ const pages = [
   ["case", "/projects/imaginarena"],
   ["case2", "/projects/snowglobe"],
   ["case3", "/projects/nugahallae"],
+  ["case4", "/projects/janhyang"],
+  ["case5", "/projects/deepsea"],
+  ["case6", "/projects/naengtalk"],
+  ["case7", "/projects/bubble"],
+  ["case8", "/projects/clean-to-continue"],
   ["404", "/no-such-page"],
 ];
 

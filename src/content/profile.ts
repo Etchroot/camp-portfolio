@@ -84,3 +84,89 @@ export const workingStyle: string[] = [
   "기능마다 설계 문서와 구현 계획을 먼저 쓰게 하고 승인한 뒤에 만들게 합니다.",
   "AI의 보고는 그대로 믿지 않고 화면과 실측으로 확인합니다.",
 ];
+
+// 이력. 사실 출처: 노션 AI Native 개발자 이력서 20261209
+// 생년월일, 전화번호, 주소, 이메일은 넣지 않는다.
+export type ResumeGroup = { title: string; items: Step[] };
+
+export const resume: ResumeGroup[] = [
+  {
+    title: "학력",
+    items: [{ period: "2013.03 ~ 2020.02", what: "경상국립대학교 신소재공학부 고분자공학과 졸업" }],
+  },
+  {
+    title: "경력",
+    items: [{ period: "2020.10 ~ 2023.03", what: "대한고분자 연구원. 발수제 연구와 제작, 품질 검수, 성분 분석" }],
+  },
+  {
+    title: "교육",
+    items: [
+      { period: "2026.10 ~ 2027.02", what: "원티드 AI 네이티브 커리어 캠프 (수료 예정)" },
+      { period: "2025.12 ~ 2026.03", what: "청년취업사관학교 Microsoft AI 엔지니어 과정" },
+      { period: "2024.09 ~ 2025.02", what: "메디치 교육센터 프로젝트 기반 VR 콘텐츠 개발 과정" },
+    ],
+  },
+  {
+    title: "수상과 활동",
+    items: [
+      { period: "2026.11", what: "이매진아레나 게임물관리위원회 15세이용가 등급분류" },
+      { period: "2026.08", what: "Microsoft AI 엔지니어 과정 파이널 프로젝트 최종 발표 우승 (잔향)" },
+      { period: "2026.08", what: "OpenAI Game Builders Seoul 참가 (Clean to Continue)" },
+      { period: "2026", what: "모두의 창업 1차 예선 선발" },
+      { period: "2019.06", what: "경남학생발명 창의력대전 팀 은상" },
+      { period: "2018", what: "학생창업 국제 컨퍼런스 팀 우수아이템상과 개인 최우수상" },
+      { period: "2018", what: "U300 학생 창업유망팀 본선 300팀 선발" },
+      { period: "2018", what: "캡스톤 디자인 경진대회 개인 은상, 프리마켓 경진대회 팀 우수상" },
+    ],
+  },
+  {
+    title: "자격",
+    items: [
+      { period: "2026.03", what: "AI-900 (Microsoft)" },
+      { period: "2019.05", what: "특허 출원" },
+      { period: "2018.08", what: "위험물산업기사" },
+    ],
+  },
+];
+
+// 이 사이트(한 일을 모두 담은 포트폴리오)에서 지원용 포트폴리오를 다시 만든 예.
+export const tailoring = {
+  lines: [
+    "이 사이트는 한 일을 모두 담은 포트폴리오입니다.",
+    "회사에 지원할 때는 여기서 그 일에 맞는 프로젝트를 고르고 소개와 디자인을 바꿔 새로 만듭니다.",
+    "아래는 넥슨 AI본부 웹 프론트엔드 엔지니어(인턴)에 지원하며 다시 만든 예입니다.",
+  ],
+  rows: [
+    {
+      what: "한 줄 소개",
+      here: "기획부터 출시까지 끝까지 만듭니다.",
+      there: "사용자가 직접 고쳐 쓸 수 있는 AI 화면 컴포넌트를 만듭니다.",
+    },
+    {
+      what: "프로젝트",
+      here: "열두 개를 모두 담았습니다.",
+      there: "그 일과 가까운 세 개(이매진아레나, 스노우볼 꾸미기, 잔향)만 자세히 썼습니다.",
+    },
+    {
+      what: "앞세운 내용",
+      here: "기획부터 출시와 운영까지 한 일",
+      there: "AI 결과를 고쳐 쓰는 화면, 공용 화면 부품, 3D 로딩",
+    },
+    {
+      what: "글",
+      here: "풀어 쓴 문장",
+      there: "짧게 끊어 쓴 글",
+    },
+    {
+      what: "만든 도구",
+      here: "Next.js",
+      there: "그 일에서 쓰는 React와 Vite",
+    },
+    {
+      what: "형식",
+      here: "웹",
+      there: "웹과 9쪽 PDF",
+    },
+  ],
+  link: { label: "넥슨 지원용 포트폴리오 보기", href: "https://nexon-portfolio.pages.dev" },
+};

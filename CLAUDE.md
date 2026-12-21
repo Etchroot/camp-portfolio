@@ -20,7 +20,9 @@
 src/app/                  화면. 첫 화면, projects/케이스 세 개, not-found
 src/components/           공용 부품. CasePage가 케이스 여섯 칸 형식을 정한다
 src/content/profile.ts    소개, 단어, 대표 역량, 연락처
-src/content/cases.ts      케이스 내용. 글은 여기만 고친다
+src/content/cases.ts      대표 케이스 세 개
+src/content/more-cases.ts 그 밖의 케이스 다섯 개
+src/content/projects.ts   그 밖의 프로젝트 카드
 src/assets/img/           이미지
 ```
 

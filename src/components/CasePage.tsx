@@ -46,14 +46,16 @@ export function CasePage({ slug }: { slug: string }) {
         <p className={styles.summary}>{item.summary}</p>
       </header>
 
+      {item.thumb ? (
       <Image
         src={item.thumb}
-        alt={item.thumbAlt}
+        alt={item.thumbAlt ?? ""}
         className={styles.cover}
         sizes="(max-width: 1264px) 100vw, 1200px"
         placeholder="blur"
         priority
       />
+      ) : null}
 
       <div className={styles.body}>
         <Section index={1} title="문제">
@@ -116,7 +118,7 @@ export function CasePage({ slug }: { slug: string }) {
           {item.result && item.result.figures.length > 0 ? (
             <ul className={styles.figures}>
               {item.result.figures.map((figure) => (
-                <li key={figure.alt}>
+                <li key={figure.alt} className={figure.wide ? styles.wide : undefined}>
                   <figure>
                     <Image
                       src={figure.src}

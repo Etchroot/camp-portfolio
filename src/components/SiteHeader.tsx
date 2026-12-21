@@ -18,6 +18,9 @@ export function SiteHeader() {
               <Link href="/#about">소개</Link>
             </li>
             <li>
+              <Link href="/#history">이력</Link>
+            </li>
+            <li>
               <Link href="/#contact">연락</Link>
             </li>
           </ul>

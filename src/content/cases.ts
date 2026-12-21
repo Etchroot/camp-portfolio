@@ -11,6 +11,7 @@ import snowCustomize from "@/assets/img/snow-customize.jpg";
 import snowThumb from "@/assets/img/snow-og-newyear.jpg";
 import snowPick from "@/assets/img/snow-pick-ornament.jpg";
 import snowRead from "@/assets/img/snow-read-message.jpg";
+import { moreCases } from "./more-cases";
 import type { Delta } from "./profile";
 
 // 사실 출처
@@ -37,6 +38,8 @@ export type Figure = {
   src: StaticImageData;
   alt: string;
   caption: string;
+  // 가로로 긴 그림은 본문 폭을 모두 쓴다.
+  wide?: boolean;
 };
 
 export type ProcessSection = {
@@ -50,8 +53,9 @@ export type CaseStudy = {
   summary: string;
   period: string;
   team: string;
-  thumb: StaticImageData;
-  thumbAlt: string;
+  // 대표 프로젝트만 대표 그림을 둔다.
+  thumb?: StaticImageData;
+  thumbAlt?: string;
   highlight: Delta;
   // 아래 칸은 케이스를 쓸 때 채운다. 비어 있으면 작성 중으로 보인다.
   problem?: CaseSection;
@@ -381,7 +385,7 @@ export const cases: CaseStudy[] = [
 ];
 
 export function getCase(slug: string): CaseStudy {
-  const found = cases.find((c) => c.slug === slug);
+  const found = [...cases, ...moreCases].find((c) => c.slug === slug);
   if (!found) throw new Error(`케이스가 없습니다: ${slug}`);
   return found;
 }

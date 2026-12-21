@@ -147,7 +147,116 @@
   margin: calc(var(--space-2) * -1) 0;
 }
 
+.others {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.other {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--card-pad);
+  background: var(--color-sheet);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.otherMeta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.otherTitle {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.otherLines {
+  color: var(--color-ink-soft);
+}
+
+.otherLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.otherLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.tailorWrap {
+  margin-top: var(--space-5);
+  overflow-x: auto;
+  background: var(--color-sheet);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.tailor {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tailor th,
+.tailor td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-line);
+  vertical-align: top;
+  text-wrap: pretty;
+}
+
+.tailor thead th {
+  border-top: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.tailor tbody th {
+  width: 120px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  line-height: 1.9;
+}
+
+.tailorLink {
+  margin-top: var(--space-3);
+  font-weight: 600;
+}
+
+.tailorLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.resumeGroup:nth-child(4) {
+  grid-row: span 2;
+}
+
 @media (max-width: 960px) {
+  .others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .strengths {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -155,6 +264,8 @@
 
 @media (max-width: 720px) {
   .cards,
+  .others,
+  .resume,
   .about {
     grid-template-columns: minmax(0, 1fr);
   }

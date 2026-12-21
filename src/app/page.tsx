@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { DeltaView } from "@/components/DeltaView";
 import { Lines } from "@/components/Lines";
 import { ProjectCard, UpcomingCard } from "@/components/ProjectCard";
 import { cases, upcoming } from "@/content/cases";
-import { history, profile, strengths, workingStyle } from "@/content/profile";
+import { otherProjects } from "@/content/projects";
+import { profile, resume, strengths, tailoring, workingStyle } from "@/content/profile";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -47,13 +49,38 @@ export default function Home() {
 
       <section id="projects" className={styles.section} aria-labelledby="projects-title">
         <h2 id="projects-title" className={styles.sectionTitle}>
-          프로젝트
+          대표 프로젝트
         </h2>
         <ul className={styles.cards}>
           {cases.map((item, index) => (
             <ProjectCard key={item.slug} item={item} priority={index < 2} />
           ))}
           <UpcomingCard {...upcoming} />
+        </ul>
+      </section>
+
+      <section id="all-projects" className={styles.section} aria-labelledby="all-projects-title">
+        <h2 id="all-projects-title" className={styles.sectionTitle}>
+          그 밖의 프로젝트
+        </h2>
+        <ul className={styles.others}>
+          {otherProjects.map((item) => (
+            <li key={item.title} className={styles.other}>
+              <p className={styles.otherMeta}>
+                {item.team} | {item.period}
+              </p>
+              <h3 className={styles.otherTitle}>{item.title}</h3>
+              <Lines sentences={item.lines} className={styles.otherLines} />
+              <p className={styles.otherLinks}>
+                {item.caseSlug ? <Link href={`/projects/${item.caseSlug}`}>케이스 읽기</Link> : null}
+                {item.links?.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -67,16 +94,54 @@ export default function Home() {
             <Lines sentences={workingStyle} />
           </div>
           <div>
-            <h3 className={styles.aboutTitle}>지나온 길</h3>
-            <dl className={styles.history}>
-              {history.map((step) => (
-                <div key={step.period} className={styles.historyRow}>
-                  <dt>{step.period}</dt>
-                  <dd>{step.what}</dd>
-                </div>
-              ))}
-            </dl>
+            <h3 className={styles.aboutTitle}>지원하는 회사에 맞춰 다시 만듭니다</h3>
+            <Lines sentences={tailoring.lines} />
           </div>
+        </div>
+        <div className={styles.tailorWrap}>
+          <table className={styles.tailor}>
+            <caption className="sr-only">이 사이트와 넥슨 지원용 포트폴리오의 차이</caption>
+            <thead>
+              <tr>
+                <th scope="col">바꾼 것</th>
+                <th scope="col">이 사이트</th>
+                <th scope="col">넥슨 지원용</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tailoring.rows.map((row) => (
+                <tr key={row.what}>
+                  <th scope="row">{row.what}</th>
+                  <td>{row.here}</td>
+                  <td>{row.there}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.tailorLink}>
+          <a href={tailoring.link.href}>{tailoring.link.label}</a>
+        </p>
+      </section>
+
+      <section id="history" className={styles.section} aria-labelledby="history-title">
+        <h2 id="history-title" className={styles.sectionTitle}>
+          이력
+        </h2>
+        <div className={styles.resume}>
+          {resume.map((group) => (
+            <div key={group.title} className={styles.resumeGroup}>
+              <h3 className={styles.aboutTitle}>{group.title}</h3>
+              <dl className={styles.history}>
+                {group.items.map((step) => (
+                  <div key={step.what} className={styles.historyRow}>
+                    <dt>{step.period}</dt>
+                    <dd>{step.what}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </section>
 

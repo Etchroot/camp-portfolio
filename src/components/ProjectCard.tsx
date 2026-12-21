@@ -9,14 +9,16 @@ export function ProjectCard({ item, priority }: { item: CaseStudy; priority?: bo
   return (
     <li className={styles.card}>
       <Link href={`/projects/${item.slug}`} className={styles.link}>
+        {item.thumb ? (
         <Image
           src={item.thumb}
-          alt={item.thumbAlt}
+          alt={item.thumbAlt ?? ""}
           className={styles.thumb}
           sizes="(max-width: 720px) 100vw, 540px"
           placeholder="blur"
           priority={priority}
         />
+        ) : null}
         <div className={styles.body}>
           <p className={styles.meta}>
             {item.team} | {item.period}
