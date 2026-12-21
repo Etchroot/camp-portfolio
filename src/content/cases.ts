@@ -135,8 +135,8 @@ export const cases: CaseStudy[] = [
       deltas: [
         { label: "대결 1판 대기 시간", before: "86~97초", after: "약 11초" },
         { label: "대결 1판 AI 비용", before: "약 46원", after: "약 4.5원" },
-        { label: "출시 뒤 약 2주 동안 실제 플레이", after: "47명" },
-        { label: "같은 기간 대결", after: "1,379판" },
+        { label: "출시 뒤 4주 동안 플레이한 사람", after: "66명" },
+        { label: "같은 기간 대결", after: "2,325판" },
       ],
       paragraphs: [
         ["대기 시간과 비용은 AI 모델을 네 단계에 걸쳐 바꾼 결과입니다."],
