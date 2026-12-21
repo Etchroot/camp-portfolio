@@ -19,8 +19,10 @@ export default function Home() {
         <Lines sentences={profile.sub} className={styles.sub} />
         <ul className={styles.words} aria-label="나를 설명하는 단어">
           {profile.words.map((word) => (
-            <li key={word} className={styles.word}>
-              {word}
+            <li key={word}>
+              <a href={`#strength-${word}`} className={styles.word}>
+                {word}
+              </a>
             </li>
           ))}
         </ul>
@@ -32,7 +34,7 @@ export default function Home() {
         </h2>
         <ol className={styles.strengths}>
           {strengths.map((item) => (
-            <li key={item.word} className={styles.strength}>
+            <li key={item.word} id={`strength-${item.word}`} className={styles.strength}>
               <p className={styles.strengthWord}>{item.word}</p>
               <h3 className={styles.strengthTitle}>{item.title}</h3>
               <Lines sentences={item.lines} className={styles.strengthLines} />
@@ -41,7 +43,7 @@ export default function Home() {
                   <DeltaView key={delta.label} delta={delta} />
                 ))}
               </div>
-              <p className={styles.source}>{item.source}에서 한 일입니다.</p>
+              <p className={styles.source}>{item.source}</p>
             </li>
           ))}
         </ol>
