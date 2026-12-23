@@ -102,12 +102,13 @@ export default function Home() {
         </div>
         <div className={styles.tailorWrap}>
           <table className={styles.tailor}>
-            <caption className="sr-only">이 사이트와 넥슨 지원용 포트폴리오의 차이</caption>
+            <caption className="sr-only">이 사이트와 넥슨 지원용, 차카다 지원용 포트폴리오의 차이</caption>
             <thead>
               <tr>
                 <th scope="col">바꾼 것</th>
                 <th scope="col">이 사이트</th>
                 <th scope="col">넥슨 지원용</th>
+                <th scope="col">차카다 지원용</th>
               </tr>
             </thead>
             <tbody>
@@ -115,7 +116,8 @@ export default function Home() {
                 <tr key={row.what}>
                   <th scope="row">{row.what}</th>
                   <td>{row.here}</td>
-                  <td>{row.there}</td>
+                  <td>{row.nexon}</td>
+                  <td>{row.chakada}</td>
                 </tr>
               ))}
             </tbody>

@@ -208,7 +208,8 @@
 
 .tailor {
   width: 100%;
-  min-width: 560px;
+  min-width: 760px;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: left;
 }
@@ -228,8 +229,11 @@
   color: var(--color-ink-soft);
 }
 
-.tailor tbody th {
+.tailor thead th:first-child {
   width: 120px;
+}
+
+.tailor tbody th {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-ink-soft);
