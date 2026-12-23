@@ -135,7 +135,8 @@ export const tailoring = {
   lines: [
     "이 사이트는 한 일을 모두 담은 포트폴리오입니다.",
     "회사에 지원할 때는 여기서 그 일에 맞는 프로젝트를 고르고 소개와 디자인을 바꿔 새로 만듭니다.",
-    "아래는 넥슨 AI본부 웹 프론트엔드 엔지니어(인턴)에 지원하며 다시 만든 예입니다.",
+    "아래 표는 넥슨 AI본부 웹 프론트엔드 엔지니어(인턴)에 지원하며 다시 만든 예입니다.",
+    "차카다 모바일 서비스 및 게임 개발자 지원용도 같은 방법으로 만들었습니다.",
   ],
   rows: [
     {
@@ -169,5 +170,8 @@ export const tailoring = {
       there: "웹과 9쪽 PDF",
     },
   ],
-  link: { label: "넥슨 지원용 포트폴리오 보기", href: "https://nexon-portfolio.pages.dev" },
+  links: [
+    { label: "넥슨 지원용 포트폴리오 보기", href: "https://nexon-portfolio.pages.dev" },
+    { label: "차카다 지원용 포트폴리오 보기", href: "https://chakada-portfolio.vercel.app" },
+  ],
 };

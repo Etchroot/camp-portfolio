@@ -122,7 +122,11 @@ export default function Home() {
           </table>
         </div>
         <p className={styles.tailorLink}>
-          <a href={tailoring.link.href}>{tailoring.link.label}</a>
+          {tailoring.links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </p>
       </section>
 

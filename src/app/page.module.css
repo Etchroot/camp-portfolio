@@ -237,6 +237,9 @@
 }
 
 .tailorLink {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
   margin-top: var(--space-3);
   font-weight: 600;
 }
